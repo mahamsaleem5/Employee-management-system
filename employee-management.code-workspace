@@ -1,0 +1,80 @@
+{
+  "folders": [
+    {
+      "name": "🏢 Root",
+      "path": "."
+    },
+    {
+      "name": "⚙️ Backend (Node.js + Express)",
+      "path": "./backend"
+    },
+    {
+      "name": "⚛️ Frontend (React)",
+      "path": "./frontend"
+    }
+  ],
+  "settings": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.tabSize": 2,
+    "files.exclude": {
+      "**/node_modules": true,
+      "**/.git": true
+    },
+    "emmet.includeLanguages": {
+      "javascript": "javascriptreact"
+    },
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "terminal.integrated.cwd": "${workspaceFolder}",
+    "eslint.workingDirectories": ["./frontend", "./backend"]
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "mongodb.mongodb-vscode",
+      "humao.rest-client",
+      "ms-vscode.vscode-json",
+      "dsznajder.es7-react-js-snippets",
+      "christian-kohler.path-intellisense",
+      "eamodio.gitlens"
+    ]
+  },
+  "launch": {
+    "configurations": [
+      {
+        "name": "🚀 Backend (Node.js)",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder}/backend/server.js",
+        "cwd": "${workspaceFolder}/backend",
+        "envFile": "${workspaceFolder}/backend/.env",
+        "console": "integratedTerminal"
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Start Backend Dev",
+        "type": "shell",
+        "command": "cd backend && npm run dev",
+        "group": "build",
+        "presentation": { "panel": "dedicated", "group": "dev" }
+      },
+      {
+        "label": "Start Frontend Dev",
+        "type": "shell",
+        "command": "cd frontend && npm start",
+        "group": "build",
+        "presentation": { "panel": "dedicated", "group": "dev" }
+      },
+      {
+        "label": "🚀 Start Full Stack",
+        "dependsOn": ["Start Backend Dev", "Start Frontend Dev"],
+        "group": { "kind": "build", "isDefault": true }
+      }
+    ]
+  }
+}

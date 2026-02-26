@@ -1,0 +1,68 @@
+### Employee Management System - API Tests
+### Install REST Client extension in VS Code to use these
+
+@baseUrl = http://localhost:5000/api
+
+### Health Check
+GET {{baseUrl}}/health
+
+### ==================== EMPLOYEES ====================
+
+### Get All Employees
+GET {{baseUrl}}/employees
+
+### Get Employees with filters
+GET {{baseUrl}}/employees?page=1&limit=10&department=Engineering&status=Active
+
+### Search Employees
+GET {{baseUrl}}/employees?search=john
+
+### Get Dashboard Stats
+GET {{baseUrl}}/employees/stats
+
+### Get Single Employee (replace ID)
+GET {{baseUrl}}/employees/REPLACE_WITH_EMPLOYEE_ID
+
+### Create Employee
+POST {{baseUrl}}/employees
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "jane.smith@company.com",
+  "phone": "+1 (555) 123-4567",
+  "role": "Senior Developer",
+  "department": "Engineering",
+  "salary": 95000,
+  "employmentType": "Full-time",
+  "status": "Active",
+  "startDate": "2024-01-15",
+  "skills": ["JavaScript", "React", "Node.js"],
+  "notes": "Excellent team player"
+}
+
+### Update Employee (replace ID)
+PUT {{baseUrl}}/employees/REPLACE_WITH_EMPLOYEE_ID
+Content-Type: application/json
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "email": "jane.smith@company.com",
+  "phone": "+1 (555) 123-4567",
+  "role": "Lead Developer",
+  "department": "Engineering",
+  "salary": 110000,
+  "employmentType": "Full-time",
+  "status": "Active",
+  "startDate": "2024-01-15"
+}
+
+### Delete Employee (replace ID)
+DELETE {{baseUrl}}/employees/REPLACE_WITH_EMPLOYEE_ID
+
+### ==================== DEPARTMENTS ====================
+
+### Get All Departments
+GET {{baseUrl}}/departments
