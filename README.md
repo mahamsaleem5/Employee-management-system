@@ -2,10 +2,6 @@
 
 A full-stack **MERN** (MongoDB, Express, React, Node.js) Employee Management System with complete CRUD operations, dashboard analytics, and responsive design.
 
----
-
-## 📁 Project Structure
-
 ```
 employee-management/
 ├── backend/                    ← Node.js + Express API
